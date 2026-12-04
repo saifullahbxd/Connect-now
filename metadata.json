@@ -1,0 +1,6 @@
+{
+  "name": "Connect Now",
+  "description": "Real-time native Android messaging, 24-hour statuses, and WebRTC voice and video calling app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

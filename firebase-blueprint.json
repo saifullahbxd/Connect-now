@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account, PII, privacy settings, and optional TURN server preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Authenticated user UID." },
+        "email": { "type": "string", "description": "User email address (PII)." },
+        "displayName": { "type": "string", "description": "Display name." },
+        "phoneNumber": { "type": "string", "description": "User phone number for local contact matching." },
+        "normalizedPhone": { "type": "string", "description": "Canonical normalized digits for phone matching." },
+        "fcmToken": { "type": "string", "description": "Optional FCM registration token." },
+        "blockedUids": { "type": "array", "description": "Blocked user UIDs." },
+        "showOnlineStatus": { "type": "boolean", "description": "Whether online status is shared." },
+        "readReceiptsEnabled": { "type": "boolean", "description": "Whether read receipts are sent." },
+        "notificationsEnabled": { "type": "boolean", "description": "Whether notifications are enabled." },
+        "darkThemePreference": { "type": "string", "enum": ["system", "dark", "light"] },
+        "turnServerUrl": { "type": "string", "description": "Optional custom TURN server URI." },
+        "turnUsername": { "type": "string", "description": "Optional TURN username." },
+        "turnCredential": { "type": "string", "description": "Optional TURN password/credential." },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "suspended": { "type": "boolean", "description": "Whether account is suspended by admin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "email", "displayName", "showOnlineStatus", "readReceiptsEnabled", "notificationsEnabled", "darkThemePreference", "role", "suspended", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public discoverable profile for contact search and online presence.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "bio": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "normalizedPhone": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "online": { "type": "boolean" },
+        "showOnlineStatus": { "type": "boolean" },
+        "readReceiptsEnabled": { "type": "boolean" },
+        "discoverable": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "searchKeywords": { "type": "array" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "bio", "online", "showOnlineStatus", "readReceiptsEnabled", "discoverable", "suspended", "searchKeywords", "createdAt", "updatedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "One-to-one or group conversation metadata.",
+      "type": "object",
+      "properties": {
+        "chatType": { "type": "string", "enum": ["direct", "group"] },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "groupName": { "type": "string" },
+        "groupAvatarBase64": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["text", "image", "video", "file", "call"] },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatType", "memberUids", "adminUids", "lastMessageText", "lastMessageSenderId", "lastMessageType", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Real-time chat message with delivery/read receipts and media attachment support.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "text": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video", "file"] },
+        "mediaName": { "type": "string" },
+        "mediaSizeBytes": { "type": "integer" },
+        "mediaMimeType": { "type": "string" },
+        "mediaData": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "deliveredTo": { "type": "array" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "senderName", "memberUids", "text", "mediaType", "deliveredTo", "readBy", "createdAt", "updatedAt"]
+    },
+    "StatusUpdate": {
+      "title": "StatusUpdate",
+      "description": "24-hour disappearing status update.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarBase64": { "type": "string" },
+        "caption": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["text", "image"] },
+        "mediaData": { "type": "string" },
+        "backgroundHex": { "type": "string" },
+        "viewerUids": { "type": "array" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "caption", "mediaType", "backgroundHex", "viewerUids", "expiresAtEpochMs", "active", "createdAt", "updatedAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC voice/video call signaling and call history record.",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "callerAvatarBase64": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "calleeAvatarBase64": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "callType": { "type": "string", "enum": ["audio", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "accepted", "declined", "ended", "missed"] },
+        "offerSdp": { "type": "string" },
+        "answerSdp": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "calleeId", "calleeName", "participantUids", "callType", "status", "durationSeconds", "createdAt", "updatedAt"]
+    },
+    "IceCandidateRecord": {
+      "title": "IceCandidateRecord",
+      "description": "WebRTC ICE candidate exchanged via Firestore signaling.",
+      "type": "object",
+      "properties": {
+        "callId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "sdpMid": { "type": "string" },
+        "sdpMLineIndex": { "type": "integer" },
+        "candidate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callId", "senderId", "participantUids", "sdpMid", "sdpMLineIndex", "candidate", "createdAt"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "User abuse/safety report for Admin moderation dashboard.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "reportedUserId": { "type": "string" },
+        "reportedUserName": { "type": "string" },
+        "category": { "type": "string", "enum": ["spam", "harassment", "impersonation", "inappropriate", "other"] },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved", "dismissed"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "reportedUserId", "reportedUserName", "category", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user PII, settings, and role metadata."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Publicly discoverable profile for contact search and online indicators."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "One-to-one and group chat conversations."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Real-time chat messages with denormalized memberUids."
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/StatusUpdate" },
+      "description": "24-hour disappearing status updates."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "WebRTC call signaling and call history."
+    },
+    "/calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidateRecord" },
+      "description": "WebRTC ICE candidates for call negotiation."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/UserReport" },
+      "description": "User moderation reports."
+    }
+  }
+}

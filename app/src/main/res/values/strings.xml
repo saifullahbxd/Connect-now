@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Connect Now</string>
+    <string name="brand_title">CONNECT NOW</string>
+    <string name="brand_tagline">Instant encrypted-grade signaling, HD voice &amp; video, and real-time messaging.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Connecting your account…</string>
+    <string name="auth_security_note">Protected by Firebase Auth &amp; zero-trust Firestore rules.</string>
+    <string name="nav_chats">Chats</string>
+    <string name="nav_status">Status</string>
+    <string name="nav_calls">Calls</string>
+    <string name="nav_settings">Settings</string>
+    <string name="chats_empty_title">No conversations yet</string>
+    <string name="chats_empty_subtitle">Discover contacts or create a group to start messaging in real time.</string>
+    <string name="status_empty_title">No active 24h updates</string>
+    <string name="status_empty_subtitle">Share a photo or thought that automatically disappears after 24 hours.</string>
+    <string name="calls_empty_title">No recent calls</string>
+    <string name="calls_empty_subtitle">Start an HD voice or video call from any conversation or contact.</string>
+    <string name="call_incoming_audio">Incoming voice call</string>
+    <string name="call_incoming_video">Incoming video call</string>
+    <string name="call_outgoing_ringing">Ringing…</string>
+    <string name="call_connecting">Connecting peer…</string>
+    <string name="settings_admin_dashboard">Admin Moderation Dashboard</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>
