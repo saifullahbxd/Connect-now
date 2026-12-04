@@ -1,4 +1,4 @@
-name: Android concurrency: 
+name: Android IC
 
 on:
   push:
