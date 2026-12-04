@@ -18,5 +18,11 @@ jobs:
       with:
         java-version: '11'
         distribution: 'temurin'
-        cache: gradle
-      
+        cache: gradle 
+        - name: uploadapk
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+
