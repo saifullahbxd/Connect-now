@@ -19,3 +19,4 @@ jobs:
         java-version: '11'
         distribution: 'temurin'
         cach: gradel
+      
